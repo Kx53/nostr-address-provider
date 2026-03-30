@@ -1,5 +1,6 @@
 import { nip19 } from "nostr-tools";
-import { ChangeEvent, useState } from "react";
+import type { ChangeEvent } from "react";
+import { useState } from "react";
 
 import { useRegisteredUsers } from "../../../hooks";
 import { checkUsername } from "../../../utils";

@@ -7,36 +7,40 @@
 
 <script>
   const updateRoot = (darkMode: boolean) => {
-    const root = document.documentElement
-    if(darkMode) {
-      root.classList.add('dark-mode')
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add("dark-mode");
+    } else {
+      root.classList.remove("dark-mode");
     }
-    else {
-      root.classList.remove('dark-mode')
-    }
+  };
+
+  const toggle = document.querySelector(
+    ".dark-mode-toggle-input"
+  ) as HTMLInputElement | null;
+
+  toggle?.addEventListener("change", (event) => {
+    const target = event.currentTarget as HTMLInputElement;
+    const isDarkMode = !target.checked;
+
+    localStorage.setItem("darkMode", String(isDarkMode));
+    updateRoot(isDarkMode);
+  });
+
+  const userPrefersDarkMode = window.matchMedia(
+    "(prefers-color-scheme:dark)"
+  ).matches;
+
+  const isDarkMode =
+    localStorage.getItem("darkMode") !== null
+      ? localStorage.getItem("darkMode") === "true"
+      : userPrefersDarkMode;
+
+  if (toggle) {
+    toggle.checked = !isDarkMode;
   }
 
-  const toggle = document.querySelector('.dark-mode-toggle-input')
-
-  // handle toggle change
-  toggle?.addEventListener('change', (event) => {
-    // update localstorage
-    const isDarkMode = !event?.target?.checked ?? true
-    localStorage.setItem('darkMode', isDarkMode)
-
-    // update root class
-    updateRoot(isDarkMode)
-  })
-
-  // initially check checkbox
-  const userPrefersDarkMode = window.matchMedia("(prefers-color-scheme:dark)").matches;
-  const isDarkMode = localStorage.getItem('darkMode') !== null
-          ? localStorage.getItem('darkMode') === "true"
-          : userPrefersDarkMode
-  toggle.checked = !isDarkMode
-
-  // initially update root
-  updateRoot(isDarkMode)
+  updateRoot(isDarkMode);
 </script>
 
 <style>

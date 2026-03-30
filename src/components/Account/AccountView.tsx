@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import type { Event as NostrEvent } from "nostr-tools";
-import { ChangeEvent, useState } from "react";
+import type { ChangeEvent } from "react";
+import { useState } from "react";
 
 import { useRegisteredUsers } from "../../hooks";
 import { checkUsername, signEvent } from "../../utils";
